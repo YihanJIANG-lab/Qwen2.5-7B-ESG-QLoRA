@@ -1,0 +1,71 @@
+{
+  "experiment": "VeritasCarbon CoDE-QA Qwen2.5-7B domain adaptation",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "historical_training": {
+    "method": "unsloth_qlora",
+    "filtered_records": 31315,
+    "train_records": 26619,
+    "validation_records": 1565,
+    "test_records": 3131,
+    "split_unit": "record",
+    "seed": 42,
+    "epochs": 3,
+    "optimizer_steps": 4992,
+    "max_sequence_length": 2048,
+    "prompt_template": "alpaca_en",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1
+  },
+  "automatic_evaluation": {
+    "samples_per_model": 1000,
+    "scope": "In-domain questions from the record-level holdout",
+    "metric_definitions": {
+      "rouge_l": "Mean ROUGE-L F1 with the historical default rouge-score tokenizer",
+      "bleu4": "Corpus BLEU-4 using character tokens",
+      "bertscore_f1": "Mean BERTScore F1 using bert-base-chinese"
+    },
+    "models": {
+      "base": {
+        "rouge_l": 0.2017534056482302,
+        "bleu4": 0.1098509817767675,
+        "bertscore_f1": 0.699271023273468
+      },
+      "qlora": {
+        "rouge_l": 0.2281597163430436,
+        "bleu4": 0.12136338200984857,
+        "bertscore_f1": 0.7244036197662354
+      },
+      "full_fine_tuning": {
+        "rouge_l": 0.23541674792341177,
+        "bleu4": 0.12248501681017912,
+        "bertscore_f1": 0.7223110198974609
+      }
+    }
+  },
+  "teacher_evaluation": {
+    "judge": "Qwen/Qwen2-72B-Instruct",
+    "samples_per_model": 100,
+    "scale_max": 5,
+    "overall_definition": "Mean of accuracy, faithfulness, completeness, domain relevance, and fluency ratings",
+    "models": {
+      "base": {
+        "overall": 3.226,
+        "label_counts": {"partial": 95, "generic": 2, "unsupported": 1, "hallucination": 2}
+      },
+      "qlora": {
+        "overall": 3.316,
+        "label_counts": {"partial": 99, "unsupported": 1}
+      },
+      "full_fine_tuning": {
+        "overall": 3.19,
+        "label_counts": {"partial": 94, "hallucination": 6}
+      }
+    }
+  },
+  "scope_notes": [
+    "These are historical aggregate scores. The standalone evaluator uses a different tokenization and decoding protocol.",
+    "The test split is at record level. The experiment does not establish performance on unseen reports.",
+    "The archived numeric-overlap score is excluded because it awards full credit to answers without numbers."
+  ]
+}

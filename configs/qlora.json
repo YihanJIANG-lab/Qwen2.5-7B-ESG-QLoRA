@@ -1,0 +1,27 @@
+{
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "max_length": 2048,
+  "seed": 42,
+  "validation_ratio": 0.05,
+  "test_ratio": 0.10,
+  "epochs": 3,
+  "train_batch_size": 4,
+  "eval_batch_size": 8,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 0.0002,
+  "warmup_steps": 100,
+  "logging_steps": 10,
+  "checkpoint_steps": 500,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.1,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ]
+}
